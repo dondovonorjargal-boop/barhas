@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - Ирээдүйн Онлайн Дэлгүүр</title>
+    <!-- Google Fonts & Tailwind CSS (Орчин үеийн дизайн хурдан хийхэд зориулав) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0b0f;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        /* Шилдэг эффектүүд болон гүүд анимаци */
+        .glassmorphism {
+            background: rgba(18, 18, 24, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-effect {
+            transition: all 0.5s ease;
+        }
+        .glow-effect:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.5);
+            transform: translateY(-5px);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ТОЛГОЙ ХЭСЭГ (NAVIGATION BAR) -->
+    <header class="fixed top-0 left-0 w-full z-50 glassmorphism px-6 py-4 md:px-12 flex justify-between items-center transition-all duration-300">
+        <div class="text-2xl font-bold tracking-wider gradient-text">NEXUS.</div>
+        
+        <nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
+            <a href="#" class="hover:text-white transition-colors">Нүүр</a>
+            <a href="#" class="hover:text-white transition-colors">Шинэ бараа</a>
+            <a href="#" class="hover:text-white transition-colors">Цуглуулга</a>
+            <a href="#" class="hover:text-white transition-colors">Бидний тухай</a>
+        </nav>
+
+        <div class="flex items-center space-x-6 text-xl">
+            <button class="hover:text-violet-500 transition-colors"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button class="relative hover:text-violet-500 transition-colors">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="absolute -top-2 -right-2 bg-violet-600 text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold">3</span>
+            </button>
+            <button class="md:hidden hover:text-violet-500 transition-colors"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- 2. НҮҮРНИЙ ҮНДСЭН ХЭСЭГ (HERO SECTION) -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+        <!-- Арын дэвсгэр гэрэлтэлтүүд -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-violet-600/20 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px]"></div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div>
+                <span class="text-xs font-bold tracking-[0.3em] text-violet-400 uppercase bg-violet-500/10 px-4 py-2 rounded-full">Ирээдүйг одоо мэдэр</span>
+                <h1 class="text-5xl md:text-7xl font-bold mt-6 leading-tight">
+                    Төгс Төгөлдөр <br>
+                    <span class="gradient-text">Загварын Саялал</span>
+                </h1>
+                <p class="text-gray-400 mt-6 text-lg max-w-md leading-relaxed">
+                    Дэлхийн хамгийн шилдэг техникийн шийдэл болон тансаг зэрэглэлийн дизайныг нэг дор цогцлоосон цор ганц платформ.
+                </p>
+                <div class="mt-10 flex space-x-4">
+                    <button class="bg-white text-black px-8 py-4 rounded-full font-semibold hover:bg-violet-600 hover:text-white transition-all duration-300 transform hover:scale-105 shadow-lg shadow-white/10">Одоо худалдан авах</button>
+                    <button class="border border-gray-700 hover:border-white px-8 py-4 rounded-full font-semibold transition-all duration-300">Цуглуулга үзэх</button>
+                </div>
+            </div>
+            
+            <!-- Гол онцлох зураг/продукт (Жишээ болгож өндөр чанартай чатаар харагдах зураг ашиглав) -->
+            <div class="relative flex justify-center">
+                <div class="absolute w-72 h-72 md:w-96 md:h-96 bg-gradient-to-tr from-violet-600 to-cyan-500 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Үндсэн бүтээгдэхүүн" class="w-full max-w-md object-contain transform -rotate-12 hover:rotate-0 transition-transform duration-700 ease-out drop-shadow-[0_35px_35px_rgba(139,92,246,0.4)]">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. БҮТЭЭГДЭХҮҮНҮҮД (PRODUCT GRID) -->
+    <section class="py-24 max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="flex justify-between items-end mb-16">
+            <div>
+                <h2 class="text-3xl font-bold tracking-tight">Онцлох Бүтээгдэхүүн</h2>
+                <p class="text-gray-400 mt-2">Хамгийн их эрэлттэй байгаа шилдэг загварууд</p>
+            </div>
+            <a href="#" class="text-violet-400 hover:text-violet-300 font-medium flex items-center space-x-2 transition-colors">
+                <span>Бүгдийг үзэх</span>
+                <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+        </div>
+
+        <!-- Барааны жагсаалт -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Картын загвар 1 -->
+            <div class="glassmorphism p-6 rounded-3xl glow-effect group cursor-pointer">
+                <div class="relative bg-white/5 rounded-2xl p-6 overflow-hidden flex justify-center h-64 items-center">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80" class="object-contain h-full transform group-hover:scale-110 transition-transform duration-500" alt="">
+                    <button class="absolute bottom-4 right-4 bg-white text-black w-12 h-12 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-xl hover:bg-violet-600 hover:text-white">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+                <div class="mt-6 flex justify-between items-start">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-200 group-hover:text-white transition-colors">Chrono Смарт Цаг</h3>
+                        <p class="text-sm text-gray-400 mt-1">Тансаг ба Технологи</p>
+                    </div>
+                    <span class="text-lg font-bold text-violet-400">$299</span>
+                </div>
+            </div>
+
+            <!-- Картын загвар 2 -->
+            <div class="glassmorphism p-6 rounded-3xl glow-effect group cursor-pointer">
+                <div class="relative bg-white/5 rounded-2xl p-6 overflow-hidden flex justify-center h-64 items-center">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" class="object-contain h-full transform group-hover:scale-110 transition-transform duration-500" alt="">
+                    <button class="absolute bottom-4 right-4 bg-white text-black w-12 h-12 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-xl hover:bg-violet-600 hover:text-white">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+                <div class="mt-6 flex justify-between items-start">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-200 group-hover:text-white transition-colors">Acoustic Pro Чихэвч</h3>
+                        <p class="text-sm text-gray-400 mt-1">Төгс дуугаралт</p>
+                    </div>
+                    <span class="text-lg font-bold text-violet-400">$180</span>
+                </div>
+            </div>
+
+            <!-- Картын загвар 3 -->
+            <div class="glassmorphism p-6 rounded-3xl glow-effect group cursor-pointer">
+                <div class="relative bg-white/5 rounded-2xl p-6 overflow-hidden flex justify-center h-64 items-center">
+                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=500&q=80" class="object-contain h-full transform group-hover:scale-110 transition-transform duration-500" alt="">
+                    <button class="absolute bottom-4 right-4 bg-white text-black w-12 h-12 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-xl hover:bg-violet-600 hover:text-white">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+                <div class="mt-6 flex justify-between items-start">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-200 group-hover:text-white transition-colors">Futuristic Нарны Шил</h3>
+                        <p class="text-sm text-gray-400 mt-1">Киберпанк хэв маяг</p>
+                    </div>
+                    <span class="text-lg font-bold text-violet-400">$145</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. ХӨЛ ХЭСЭГ (FOOTER) -->
+    <footer class="border-t border-gray-900 bg-[#07070a] py-12 text-center text-sm text-gray-500">
+        <p>&copy; 2026 NEXUS Inc. Бүх эрх хуулиар хамгаалагдсан. Дэлхийн хамгийн шилдэг онлайн дэлгүүр.</p>
+    </footer>
+
+    <!-- Эффект нэмэх жижиг Скрипт -->
+    <script>
+        // Дээш доош гүйлгэхэд толгой хэсгийг илүү тод болгох
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-3', 'shadow-2xl', 'bg-black/80');
+            } else {
+                header.classList.remove('py-3', 'shadow-2xl', 'bg-black/80');
+            }
+        });
+    </script>
+</body>
+</html>

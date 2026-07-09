@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plinko Casino Тоглоом</title>
+    <style>
+        body {
+            background-color: #1a1a2e;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            color: #e94560;
+            margin-bottom: 10px;
+        }
+
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #16213e;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .dashboard {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            background: #0f3460;
+            padding: 10px 20px;
+            border-radius: 10px;
+            width: 100%;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        .balance { color: #4ecca3; font-weight: bold; }
+        .win-amt { color: #ffbc00; font-weight: bold; }
+
+        .controls {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        label { font-size: 1rem; }
+        
+        input[type="number"] {
+            width: 70px;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+            background: #fff;
+            color: #333;
+            font-weight: bold;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        button {
+            background-color: #e94560;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover { background-color: #ff4d6d; }
+
+        canvas {
+            background-color: #0f3460;
+            border-radius: 10px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎰 PLINKO GAME 🎰</h1>
+
+    <div class="game-container">
+        <div class="dashboard">
+            <div>Данс: <span class="balance" id="balance">10000</span> ₮</div>
+            <div>Сүүлийн хожил: <span class="win-amt" id="winDisplay">0</span> ₮</div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="betAmount">Бооцоо (1ш):</label>
+                <input type="number" id="betAmount" value="10" min="1" max="1000">
+            </div>
+            <div class="control-group">
+                <label for="ballCount">Бөмбөгний тоо:</label>
+                <input type="number" id="ballCount" value="5" min="1" max="100">
+            </div>
+            <button id="dropBtn" onclick="startGame()">Унагах</button>
+        </div>
+
+        <!-- Талбарыг томсгож 600х600 болгов -->
+        <canvas id="plinkoCanvas" width="600" height="600"></canvas>
+    </div>
+
+    <script>
+        const canvas = document.getElementById("plinkoCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let balance = 10000;
+        
+        // ХАДААСНЫ ТОХИРГОО: 14 эгнээ болгож нэмэв
+        const rows = 14; 
+        const pegs = [];
+        
+        // 14 эгнээнд зориулсан 15 ширхэг үржүүлэгчтэй хайрцаг (Казино загвар)
+        const buckets = [
+            { mult: 10.0, color: "#ff4d6d" },
+            { mult: 5.0,  color: "#ff758f" },
+            { mult: 2.0,  color: "#ffb3c1" },
+            { mult: 1.5,  color: "#ffe5ec" },
+            { mult: 1.0,  color: "#e2e2e2" },
+            { mult: 0.5,  color: "#d3d3d3" },
+            { mult: 0.2,  color: "#999999" },
+            { mult: 0.2,  color: "#999999" }, // Голын хамгийн бага хэсэг
+            { mult: 0.2,  color: "#999999" },
+            { mult: 0.5,  color: "#d3d3d3" },
+            { mult: 1.0,  color: "#e2e2e2" },
+            { mult: 1.5,  color: "#ffe5ec" },
+            { mult: 2.0,  color: "#ffb3c1" },
+            { mult: 5.0,  color: "#ff758f" },
+            { mult: 10.0, color: "#ff4d6d" }
+        ];
+
+        let balls = []; 
+        let animationId = null;
+
+        // Хадааснуудыг шинэчилсэн зайд байршуулах
+        // Эгнээ ихэссэн тул хоорондын зайг 35-аас 32, өндрийг 35 болгож шахав
+        for (let i = 3; i <= rows + 2; i++) {
+            const y = i * 35;
+            const xStart = canvas.width / 2 - ((i - 1) * 32) / 2;
+            for (let j = 0; j < i; j++) {
+                const x = xStart + j * 32;
+                pegs.push({ x, y });
+            }
+        }
+
+        function drawStaticElements() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Хадаас зурах
+            ctx.fillStyle = "#ffffff";
+            pegs.forEach(peg => {
+                ctx.beginPath();
+                ctx.arc(peg.x, peg.y, 3.5, 0, Math.PI * 2); // Хадаасны хэмжээг бага зэрэг жижигсгэв
+                ctx.fill();
+            });
+
+            // Хайрцаг зурах
+            const bucketWidth = canvas.width / buckets.length;
+            const bucketY = canvas.height - 45;
+            buckets.forEach((bucket, index) => {
+                ctx.fillStyle = bucket.color;
+                ctx.fillRect(index * bucketWidth + 1, bucketY, bucketWidth - 2, 40);
+                
+                ctx.fillStyle = "#1a1a2e";
+                ctx.font = "bold 11px Arial"; // Текст багтахын тулд фонтыг 11 болгов
+                ctx.textAlign = "center";
+                ctx.fillText(`x${bucket.mult}`, index * bucketWidth + bucketWidth / 2, bucketY + 24);
+            });
+        }
+
+        function startGame() {
+            const betInput = parseInt(document.getElementById("betAmount").value);
+            const countInput = parseInt(document.getElementById("ballCount").value);
+
+            if (isNaN(betInput) || betInput <= 0 || isNaN(countInput) || countInput <= 0) {
+                alert("Зөв тоо оруулна уу!");
+                return;
+            }
+
+            const totalCost = betInput * countInput;
+
+            if (totalCost > balance) {
+                alert("Таны дансны үлдэгдэл хүрэлцэхгүй байна!");
+                return;
+            }
+
+            balance -= totalCost;
+            document.getElementById("balance").innerText = balance;
+
+            for(let i = 0; i < countInput; i++) {
+                balls.push({
+                    x: canvas.width / 2 + (Math.random() * 8 - 4), 
+                    y: 40 - (Math.random() * 60), // Дээрээс цуварч унах зай
+                    vx: 0,
+                    vy: 2.5, 
+                    bet: betInput,
+                    isDone: false
+                });
+            }
+
+            if (!animationId) {
+                updateGame();
+            }
+        }
+
+        function updateGame() {
+            drawStaticElements();
+            let activeBalls = false;
+            let totalWinThisFrame = 0;
+
+            balls.forEach(ball => {
+                if (ball.isDone) return;
+                activeBalls = true;
+
+                ball.vy += 0.22; // Таталцлыг бага зэрэг нэмэв
+                ball.x += ball.vx;
+                ball.y += ball.vy;
+
+                // Хадаас мөргөхийг шалгах (Шинэчилсэн зайд тохируулав)
+                pegs.forEach(peg => {
+                    const dist = Math.hypot(ball.x - peg.x, ball.y - peg.y);
+                    if (dist < 10) { 
+                        ball.vy = 1.2; // Доошоо унах урсгал
+                        // Хадаас олширсон тул баруун зүүн тийш ойх хурдыг 2.2 болгов
+                        ball.vx = (Math.random() < 0.5 ? -2.2 : 2.2) + (Math.random() * 0.4 - 0.2); 
+                        ball.x += ball.vx; 
+                    }
+                });
+
+                // Хана мөргөх
+                if (ball.x < 8) { ball.x = 8; ball.vx *= -1; }
+                if (ball.x > canvas.width - 8) { ball.x = canvas.width - 8; ball.vx *= -1; }
+
+                // Хайрцагт орох
+                const bucketY = canvas.height - 45;
+                if (ball.y >= bucketY) {
+                    const bucketWidth = canvas.width / buckets.length;
+                    let bucketIndex = Math.floor(ball.x / bucketWidth);
+                    
+                    if (bucketIndex < 0) bucketIndex = 0;
+                    if (bucketIndex >= buckets.length) bucketIndex = buckets.length - 1;
+
+                    const winMultiplier = buckets[bucketIndex].mult;
+                    totalWinThisFrame += Math.round(ball.bet * winMultiplier);
+                    
+                    ball.isDone = true;
+                } else {
+                    // Бөмбөгийг зурах
+                    ctx.beginPath();
+                    ctx.arc(ball.x, ball.y, 5.5, 0, Math.PI * 2); // Хадаасанд гацахгүйн тулд бөмбөгийг 5.5 радиустай болгов
+                    ctx.fillStyle = "#ffbc00";
+                    ctx.fill();
+                    ctx.closePath();
+                }
+            });
+
+            if (totalWinThisFrame > 0) {
+                balance += totalWinThisFrame;
+                document.getElementById("balance").innerText = balance;
+                document.getElementById("winDisplay").innerText = totalWinThisFrame;
+            }
+
+            balls = balls.filter(ball => !ball.isDone);
+
+            if (activeBalls) {
+                animationId = requestAnimationFrame(updateGame);
+            } else {
+                animationId = null;
+            }
+        }
+
+        drawStaticElements();
+    </script>
+</body>
+</html>

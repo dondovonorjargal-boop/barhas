@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+
+<form>
+    <label>name</label>
+    <input type="text">
+    <label>password</label>
+    <input type="password">
+<button
+type="barhas"></button>
+</form>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Миний Онлайн Дэлгүүр</title>
+    <style>
+        /* Ерөнхий загвар (CSS) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #042160;
+        }
+        header {
+            background-color:  #660808;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        .cart-status {
+            position: absolute;
+            right: 20px;
+            top: 25px;
+            font-weight: bold;
+            background: #d00000;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: rgb(255, 255, 255);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .product-card img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .product-card h3 {
+            margin: 10px 0;
+            color: #131313;
+        }
+        .price {
+            color: #ff5722;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .btn-add {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+        }
+        .btn-add:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Миний Онлайн Дэлгүүр</h1>
+        <div class="cart-status">Сагс: <span id="cart-count">0</span></div>
+    </header>
+    <style>
+        /* Товчлуурын харагдах загвар (CSS) */
+        .phone-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff; /* Текстний өнгө: Цагаан */
+            background-color: #007bff; /* Товчлуурын өнгө: Цэнхэр */
+            border: none;
+            border-radius: 6px; /* Буланг нь дугуйлах */
+            text-decoration: none; /* Доогуур зураасыг арилгах */
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease; /* Хулгана очиход зөөлөн солигдох */
+        }
+
+        /* Хулгана товчлуур дээр очих үед өнгө нь өөрчлөгдөх */
+        .phone-btn:hover {
+            background-color: #0056b3; /* Арай бараан цэнхэр */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Чамаар даруулах гэж байгаа "Гар утас" товчлуур -->
+    <!-- ХЭРЭГЛЭХ ЗААВАР: href="..." дотор өөрийнхөө гар утаснууд байгаа хуудасны линкийг оруулна уу -->
+    <a href="phone.html" class="phone-btn">Гар утас</a>
+
+</body>
+</html>
+
+    <div class="container">
+        <h2>Шинэ бараанууд</h2>
+        <!-- Бараанууд орох хэсэг -->
+        <div class="products-grid">
+            
+            <!-- Бараа 1 -->
+            <div class="product-card">
+                <img src="img/IMG_1250.jpg" alt="iPhone17 Pro">
+                <h3>Iphone17 pro гар утас</h3>
+                <div class="price">5,500,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг гар утас')">Сагсанд хийх</button>
+            </div>
+
+            <!-- Бараа 2 -->
+            <div class="product-card">
+                <img src="img/1.jpg" alt="Бараа">
+                <h3>Airpod</h3>
+                <div class="price">850,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Утасгүй чихэвч')">Сагсанд хийх</button>
+            </div>
+
+            <!-- Бараа 3 -->
+            <div class="product-card">
+                <img src="img/watch_og_1ff2ee953.png" alt="Бараа">
+                <h3>Ухаалаг цаг</h3>
+                <div class="price">2,500,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div>
+   <div class="product-card">
+                <img src="download.jpeg" alt="Бараа">
+                <h3>samsung galaxy s25 ultra</h3>
+                <div class="price">4,500,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div>
+            <div class="product-card">
+                <img src="images.jpeg" alt="Бараа">
+                <h3>uhaalag toossorogch</h3>
+                <div class="price">3,500,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div>
+            <div class="product-card">
+                <img src="images (1).jpeg" alt="Бараа">
+                <h3>Ai robot</h3>
+                <div class="price">5,000,000,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div>
+            <div class="product-card">
+                <img src="images (2).jpeg" alt="Бараа">
+                <h3>Gaming pc</h3>
+                <div class="price">6,850,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Утасгүй чихэвч')">Сагсанд хийх</button>
+            </div>
+            <div class="product-card">
+                <img src="images (3).jpeg" alt="Бараа">
+                <h3>Super light 2</h3>
+                <div class="price">280,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Утасгүй чихэвч')">Сагсанд хийх</button>
+            </div>
+            <div class="product-card">
+                <img src="images (4).jpeg" alt="Бараа">
+                <h3>Attack shark key board</h3>
+                <div class="price">170,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div>
+            
+            <div class="product-card">
+                <img src="images (5).jpeg" alt="Бараа">
+                <h3>Gaming monitor</h3>
+                <div class="price">1,500,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div>
+            <div class="product-card">
+                <img src="images (7).jpeg" alt="Бараа">
+                <h3>Samsung Galaxy s26 Ultra</h3>
+                <div class="price">5,500,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div>
+            <div class="product-card">
+                <img src="images (9).jpeg" alt="Бараа">
+                <h3>LG TV</h3>
+                <div class="price">5,500,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div>
+            <div class="product-card">
+                <img src="images (10).jpeg" alt="Бараа">
+                <h3>camera</h3>
+                <div class="price">1,500,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div>
+            <div class="product-card">
+                <img src="images (11).jpeg" alt="Бараа">
+                <h3>speaker</h3>
+                <div class="price">150,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div><div class="product-card">
+                <img src="images (8).jpeg" alt="Бараа">
+                <h3>Hyper X Headphone</h3>
+                <div class="price">838,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div><div class="product-card">
+                <img src="images (12).jpeg" alt="Бараа">
+                <h3>RTX 4090</h3>
+                <div class="price">7,300,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div><div class="product-card">
+                <img src="images (13).jpeg" alt="Бараа">
+                <h3>Glass pad</h3>
+                <div class="price">150,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div><div class="product-card">
+                <img src="images (14).jpeg" alt="Бараа">
+                <h3>microphone</h3>
+                <div class="price">85,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div><div class="product-card">
+                <img src="images (15).jpeg" alt="Бараа">
+                <h3>PS5</h3>
+                <div class="price">1,530,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div>
+            <div class="product-card">
+                <img src="images (16).jpeg" alt="Бараа">
+                <h3>Asus rog windows 11 5090 RTX ULTRA PROMAX PUS HDR4K 500Hz PRO SHIT</h3>
+                <div class="price">9,500,000 ₮</div>
+                <button class="btn-add" onclick="addToCart('Ухаалаг цаг')">Сагсанд хийх</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Сагсны ажиллагааг удирдах хэсэг (JavaScript)
+        let cartCount = 0;
+
+        function addToCart(productName) {
+            cartCount++;
+            document.getElementById('cart-count').innerText = cartCount;
+            alert(productName + " сагсанд амжилттай нэмэгдлээ!");
+        }
+    </script>
+</body>
+</html>
+

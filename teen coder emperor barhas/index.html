@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOUTIQUE | Онлайн Дэлгүүр</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Дүрснүүд (Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans">
+
+    <!-- 1. ДЭЭД СУРТЧИЛГААНЫ ХЭСЭГ -->
+    <div class="bg-stone-900 text-stone-200 text-xs tracking-widest text-center py-2 uppercase">
+        150,000 ₮-өөс дээш худалдан авалтад хүргэлт үнэгүй
+    </div>
+
+    <!-- 2. НАВИГАЦИ (ЦЭС) -->
+    <header class="border-b border-stone-200 bg-white sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-5 flex justify-between items-center">
+            <!-- Зүүн талын цэс -->
+            <nav class="hidden md:flex space-x-6 text-sm uppercase tracking-wider font-medium">
+                <a href="#" class="hover:text-stone-500 transition">Шинэ</a>
+                <a href="#" class="hover:text-stone-500 transition">Хувцас</a>
+                <a href="#" class="hover:text-stone-500 transition">Гоёл</a>
+            </nav>
+
+            <!-- Лого (Голд нь) -->
+            <a href="#" class="text-2xl font-serif tracking-widest uppercase font-bold text-stone-900 md:absolute md:left-1/2 md:-translate-x-1/2">
+                BOUTIQUE
+            </a>
+            
+            <!-- Баруун талын дүрснүүд -->
+            <div class="flex items-center space-x-5 text-lg ml-auto md:ml-0">
+                <a href="#" class="hover:text-stone-500 transition"><i class="fas fa-search"></i></a>
+                <a href="#" class="hover:text-stone-500 transition"><i class="far fa-user"></i></a>
+                <a href="#" class="hover:text-stone-500 transition relative">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="absolute -top-1.5 -right-2 bg-stone-900 text-[10px] text-white w-4 h-4 rounded-full flex items-center justify-center font-sans">2</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. НҮҮРНИЙ ХЭСЭГ (HERO BANNER) -->
+    <section class="grid grid-cols-1 md:grid-cols-2 bg-stone-100 min-h-[500px]">
+        <!-- Зүүн талын текст -->
+        <div class="flex flex-col justify-center p-8 md:p-16 max-w-xl mx-auto">
+            <span class="text-xs uppercase tracking-widest text-stone-500 mb-3">Хязгаарлагдмал тоотой</span>
+            <h1 class="text-4xl md:text-5xl font-serif text-stone-950 mb-6 leading-tight">Энгийн бөгөөд Төгс Сэвгүй Стиль</h1>
+            <p class="text-stone-600 mb-8 leading-relaxed">Цаг хугацаанд үл элэгдэх, хамгийн чанартай материалаар урласан шинэ улирлын цуглуулга танилцуулж байна.</p>
+            <div>
+                <a href="#shop-now" class="inline-block border-b-2 border-stone-900 pb-1 text-sm font-bold uppercase tracking-wider hover:text-stone-500 hover:border-stone-500 transition">
+                    Цуглуулгыг үзэх <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                </a>
+            </div>
+        </div>
+        <!-- Баруун талын зураг -->
+        <div class="bg-cover bg-center min-h-[350px] md:min-h-full" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1000');">
+        </div>
+    </section>
+
+    <!-- 4. БАРААНЫ ЖАГСААЛТ -->
+    <main id="shop-now" class="container mx-auto px-4 py-20">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-serif text-stone-900 uppercase tracking-wide">Шинээр нэмэгдсэн</h2>
+            <div class="w-12 h-[2px] bg-stone-400 mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+            
+            <!-- Бараа 1 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=600" alt="Цаг" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">
+                        Сагсанд хийх
+                    </button>
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-sm font-medium text-stone-900 mb-1">Минималист Алтлаг Цаг</h3>
+                        <p class="text-xs text-stone-500">Гоёл чимэглэл</p>
+                    </div>
+                    <span class="text-sm font-semibold text-stone-900">350,000 ₮</span>
+                </div>
+            </div>
+
+            <!-- Бараа 2 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?q=80&w=600" alt="Ухаалаг цаг" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-3 left-3 bg-stone-900 text-white text-[10px] uppercase font-bold tracking-widest px-2 py-1">Хямдрал</span>
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">
+                        Сагсанд хийх
+                    </button>
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-sm font-medium text-stone-900 mb-1">Цагаан Ухаалаг Цаг</h3>
+                        <p class="text-xs text-stone-500">Технологи</p>
+                    </div>
+                    <div>
+                        <span class="text-sm font-semibold text-stone-900">420,000 ₮</span>
+                        <span class="text-xs text-stone-400 line-through ml-1">500,000 ₮</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Бараа 3 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1524289286702-f07229da36f5?q=80&w=600" alt="Үнэртэн" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">
+                        Сагсанд хийх
+                    </button>
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-sm font-medium text-stone-900 mb-1">Органик Модлог Үнэртэн</h3>
+                        <p class="text-xs text-stone-500">Үнэртэй ус</p>
+                    </div>
+                    <span class="text-sm font-semibold text-stone-900">185,000 ₮</span>
+                </div>
+            </div>
+
+            <!-- Бараа 4 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1509319117193-57bab727e09d?q=80&w=600" alt="Цүнх" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">
+                        Сагсанд хийх
+                    </button>
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-sm font-medium text-stone-900 mb-1">Аялалын Савхин Цүнх</h3>
+                        <p class="text-xs text-stone-500">Цүнх / Аксессуар</p>
+                    </div>
+                    <span class="text-sm font-semibold text-stone-900">290,000 ₮</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 5. ХӨЛ ХЭСЭГ (FOOTER) -->
+    <footer class="bg-stone-900 text-stone-400 py-16 border-t border-stone-800">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <h3 class="text-white text-sm font-bold uppercase tracking-widest mb-4">Бидний тухай</h3>
+                <p class="text-sm leading-relaxed text-stone-400">BOUTIQUE бол чанар болон нандин хийцийг эрхэмлэгчдэд зориулсан онлайн дэлгүүр юм.</p>
+            </div>
+            <div>
+                <h3 class="text-white text-sm font-bold uppercase tracking-widest mb-4">Тусламж</h3>
+                <ul class="text-sm space-y-2">
+                    <li><a href="#" class="hover:text-white transition">Хүргэлт & Буцаалт</a></li>
+                    <li><a href="#" class="hover:text-white transition">Хэмжээний заавар</a></li>
+                    <li><a href="#" class="hover:text-white transition">Түгээмэл асуултууд</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white text-sm font-bold uppercase tracking-widest mb-4">Холбоо барих</h3>
+                <p class="text-sm text-stone-400 mb-2">Утас: +976 8888-XXXX</p>
+                <div class="flex justify-center md:justify-start space-x-4 text-lg mt-4">
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-xs text-stone-600 mt-16 border-t border-stone-800 pt-8">
+            &copy; 2026 BOUTIQUE. Бүх эрх хуулиар хамгаалагдсан.
+        </div>
+    </footer>
+
+</body>
+</html>
+<section class="container mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Эмэгтэй цуглуулга карт -->
+        <div class="relative h-[400px] bg-stone-200 overflow-hidden group cursor-pointer">
+            <!-- Зураг -->
+            <div class="w-full h-full bg-cover bg-center transition duration-500 group-hover:scale-105" 
+                 style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=800');">
+            </div>
+            <!-- Сүүдэр болон Текст -->
+            <div class="absolute inset-0 bg-black/20 flex flex-col justify-end p-8 text-white">
+                <h3 class="text-2xl font-serif uppercase tracking-widest mb-2">Эмэгтэй Цуглуулга</h3>
+                <div>
+                    <span class="inline-block bg-white text-stone-900 text-xs font-bold uppercase tracking-widest px-5 py-2.5 hover:bg-stone-900 hover:text-white transition">
+                        Үзэх
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Эрэгтэй цуглуулга карт -->
+        <div class="relative h-[400px] bg-stone-200 overflow-hidden group cursor-pointer">
+            <!-- Зураг -->
+            <div class="w-full h-full bg-cover bg-center transition duration-500 group-hover:scale-105" 
+                 style="background-image: url('https://images.unsplash.com/photo-1488161628813-04466f872be2?q=80&w=800');">
+            </div>
+            <!-- Сүүдэр болон Текст -->
+            <div class="absolute inset-0 bg-black/20 flex flex-col justify-end p-8 text-white">
+                <h3 class="text-2xl font-serif uppercase tracking-widest mb-2">Эрэгтэй Цуглуулга</h3>
+                <div>
+                    <span class="inline-block bg-white text-stone-900 text-xs font-bold uppercase tracking-widest px-5 py-2.5 hover:bg-stone-900 hover:text-white transition">
+                        Үзэх
+                    </span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOUTIQUE | Luxury Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans">
+
+    <!-- СУРТЧИЛГААНЫ ХЭСЭГ -->
+    <div class="bg-stone-900 text-stone-200 text-[10px] sm:text-xs tracking-widest text-center py-2 uppercase">
+        Шинэ улирлын худалдан авалтад хүргэлт үнэгүй
+    </div>
+
+    <!-- НАВИГАЦИ (ЦЭС) -->
+    <header class="border-b border-stone-200 bg-white sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-5 flex justify-between items-center">
+            <!-- Зүүн талын цэсүүд (Ангилал руу шууд үсрэх) -->
+            <nav class="hidden md:flex space-x-6 text-sm uppercase tracking-wider font-medium">
+                <a href="#womens-section" class="hover:text-stone-500 transition">Эмэгтэй</a>
+                <a href="#mens-section" class="hover:text-stone-500 transition">Эрэгтэй</a>
+                <a href="#jewelry-section" class="hover:text-stone-500 transition">Үнэт эдлэл</a>
+            </nav>
+
+            <!-- Лого -->
+            <a href="#" class="text-2xl font-serif tracking-widest uppercase font-bold text-stone-900 md:absolute md:left-1/2 md:-translate-x-1/2">
+                BOUTIQUE
+            </a>
+            
+            <!-- Баруун талын дүрснүүд -->
+            <div class="flex items-center space-x-5 text-lg ml-auto md:ml-0">
+                <a href="#" class="hover:text-stone-500 transition"><i class="fas fa-search"></i></a>
+                <a href="#" class="hover:text-stone-500 transition"><i class="far fa-user"></i></a>
+                <a href="#" class="hover:text-stone-500 transition relative">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="absolute -top-1.5 -right-2 bg-stone-900 text-[10px] text-white w-4 h-4 rounded-full flex items-center justify-center">5</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= 1. ЭМЭГТЭЙ ХУВЦАСНЫ ХЭСЭГ ================= -->
+    <section id="womens-section" class="container mx-auto px-4 py-16">
+        <div class="flex flex-col md:flex-row justify-between items-baseline border-b border-stone-200 pb-4 mb-8">
+            <h2 class="text-2xl font-serif uppercase tracking-wide text-stone-900">Эмэгтэй хувцас</h2>
+            <p class="text-xs uppercase text-stone-400 tracking-widest hidden md:block">Шинэ цуглуулга</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Эмэгтэй Бараа 1 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=500" alt="Эмэгтэй хувцас" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900 mb-0.5">Ноолууран Түрээстэй Цамц</h3>
+                        <p class="text-xs text-stone-400">Шар шар / Сүлжмэл</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">285,000 ₮</span>
+                </div>
+            </div>
+
+            <!-- Эмэгтэй Бараа 2 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=500" alt="Эмэгтэй цув" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900 mb-0.5">Намрын Сонгодог Цув</h3>
+                        <p class="text-xs text-stone-400">Бор / Твид</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">450,000 ₮</span>
+                </div>
+            </div>
+
+            <!-- Эмэгтэй Бараа 3 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=500" alt="Даашинз" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900 mb-0.5">Торгон Хээтэй Даашинз</h3>
+                        <p class="text-xs text-stone-400">Зуны / Гоёлын</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">320,000 ₮</span>
+                </div>
+            </div>
+
+            <!-- Эмэгтэй Бараа 4 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1554412933-514a83d2f3c8?q=80&w=500" alt="Цамц" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900 mb-0.5">Өдөр тутмын Цагаан Блүүз</h3>
+                        <p class="text-xs text-stone-400">100% Хөвөн даавуу</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">145,000 ₮</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 2. ЭРЭГТЭЙ ХУВЦАСНЫ ХЭСЭГ ================= -->
+    <section id="mens-section" class="container mx-auto px-4 py-16 bg-stone-100/50">
+        <div class="flex flex-col md:flex-row justify-between items-baseline border-b border-stone-200 pb-4 mb-8">
+            <h2 class="text-2xl font-serif uppercase tracking-wide text-stone-900">Эрэгтэй хувцас</h2>
+            <p class="text-xs uppercase text-stone-400 tracking-widest hidden md:block">Хамгийн эрэлттэй</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Эрэгтэй Бараа 1 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=500" alt="Костюм" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900 mb-0.5">Итали Стилийн Хослол Пиджак</h3>
+                        <p class="text-xs text-stone-400">Цэнхэр / Нарийн хийц</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">680,000 ₮</span>
+                </div>
+            </div>
+
+            <!-- Эрэгтэй Бараа 2 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1505022610485-0249ba5b3675?q=80&w=500" alt="Цамц" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900 mb-0.5">Casual Зайдуу Хээтэй Сөрөг</h3>
+                        <p class="text-xs text-stone-400">Саарал / Хөвөн даавуу</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">165,000 ₮</span>
+                </div>
+            </div>
+
+            <!-- Эрэгтэй Бараа 3 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1618886614638-80e3c103d31a?q=80&w=500" alt="Савхин куртка" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900 mb-0.5">Хар Бомбер Савхин Хүрэм</h3>
+                        <p class="text-xs text-stone-400">100% Цэвэр арьс</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">590,000 ₮</span>
+                </div>
+            </div>
+
+            <!-- Эрэгтэй Бараа 4 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=500" alt="Хүүдийтэй цамц" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900 mb-0.5">Минималист Дулаан Hoodie</h3>
+                        <p class="text-xs text-stone-400">Цагаан саарал / Өдөр тутмын</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">195,000 ₮</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= 3. ҮНЭТ ЭДЛЭЛ, ГОЁЛЫН ХЭСЭГ ================= -->
+    <section id="jewelry-section" class="container mx-auto px-4 py-16">
+        <div class="flex flex-col md:flex-row justify-between items-baseline border-b border-stone-200 pb-4 mb-8">
+            <h2 class="text-2xl font-serif uppercase tracking-wide text-stone-900">Үнэт эдлэл & Аксессуар</h2>
+            <p class="text-xs uppercase text-stone-400 tracking-widest hidden md:block">Чанартай гоёл</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Гоёл 1 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=500" alt="Бөгж" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900 mb-0.5">18K Алтан Монисон Бөгж</h3>
+                        <p class="text-xs text-stone-400">Хос бөгж / Гоёлын</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">850,000 ₮</span>
+                </div>
+            </div>
+
+            <!-- Гоёл 2 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=500" alt="Гинж" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900 mb-0.5">Мөнгөн Нарийн Гинж</h3>
+                        <p class="text-xs text-stone-400">925 Сорьцтой мөнгө</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">180,000 ₮</span>
+                </div>
+            </div>
+
+            <!-- Гоёл 3 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=500" alt="Зүүлт" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900 mb-0.5">Байгалийн Сувдан Зүүлт</h3>
+                        <p class="text-xs text-stone-400">Чамин / Тансаг зэрэглэл</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">420,000 ₮</span>
+                </div>
+            </div>
+
+            <!-- Гоёл 4 -->
+            <div class="group cursor-pointer">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=500" alt="Ээмэг" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900 mb-0.5">Платинум Алмазан Ээмэг</h3>
+                        <p class="text-xs text-stone-400">Цагаан алт / Жижиг алмаз</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">1,200,000 ₮</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ХӨЛ ХЭСЭГ (FOOTER) -->
+    <footer class="bg-stone-900 text-stone-400 py-12 border-t border-stone-800 text-center sm:text-left">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-white text-sm font-bold uppercase tracking-widest mb-4">BOUTIQUE</h3>
+                <p class="text-sm leading-relaxed">Цаг хугацаанд үл элэгдэх хамгийн чанартай хувцас, гоёл чимэглэлийг танд зориулав.</p>
+            </div>
+            <div>
+                <h3 class="text-white text-sm font-bold uppercase tracking-widest mb-4">Ангилал</h3>
+                <div class="flex justify-center sm:justify-start space-x-4 text-sm">
+                    <a href="#womens-section" class="hover:text-white transition">Эмэгтэй</a>
+                    <a href="#mens-section" class="hover:text-white transition">Эрэгтэй</a>
+                    <a href="#jewelry-section" class="hover:text-white transition">Үнэт эдлэл</a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-white text-sm font-bold uppercase tracking-widest mb-4">Холбоо барих</h3>
+                <p class="text-sm">Асуух зүйл байвал: support@boutique.mn</p>
+            </div>
+        </div>
+        <div class="text-center text-xs text-stone-600 mt-12 border-t border-stone-800 pt-6">
+            &copy; 2026 BOUTIQUE. Бүх эрх хуулиар хамгаалагдсан.
+        </div>
+    </footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOUTIQUE | Luxury Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans">
+
+    <div class="bg-stone-900 text-stone-200 text-xs tracking-widest text-center py-2 uppercase">
+        Шинэ улирлын худалдан авалтад хүргэлт үнэгүй
+    </div>
+
+    <header class="border-b border-stone-200 bg-white sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-5 flex justify-between items-center">
+            
+            <nav class="flex space-x-6 text-sm uppercase tracking-wider font-medium">
+                <button onclick="filterCategory('all')" id="btn-all" class="text-stone-900 border-b-2 border-stone-900 pb-1 font-bold transition">Бүгд</button>
+                <button onclick="filterCategory('women')" id="btn-women" class="text-stone-400 hover:text-stone-900 pb-1 transition">Эмэгтэй</button>
+                <button onclick="filterCategory('men')" id="btn-men" class="text-stone-400 hover:text-stone-900 pb-1 transition">Эрэгтэй</button>
+                <button onclick="filterCategory('jewelry')" id="btn-jewelry" class="text-stone-400 hover:text-stone-900 pb-1 transition">Үнэт эдлэл</button>
+            </nav>
+
+            <a href="#" onclick="filterCategory('all')" class="text-2xl font-serif tracking-widest uppercase font-bold text-stone-900">
+                BOUTIQUE
+            </a>
+            
+            <div class="flex items-center space-x-5 text-lg">
+                <a href="#" class="hover:text-stone-500 transition"><i class="fas fa-search"></i></a>
+                <a href="#" class="hover:text-stone-500 transition relative">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="absolute -top-1.5 -right-2 bg-stone-900 text-[10px] text-white w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h2 id="section-title" class="text-3xl font-serif text-stone-900 uppercase tracking-wide">Манай Цуглуулга</h2>
+            <div class="w-12 h-[2px] bg-stone-400 mx-auto mt-3"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <div class="product-item group cursor-pointer" data-category="women">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=500" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button onclick="addToCart()" class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900">Ноолууран Түрээстэй Цамц</h3>
+                        <p class="text-xs text-stone-400">Эмэгтэй хувцас</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">285,000 ₮</span>
+                </div>
+            </div>
+
+            <div class="product-item group cursor-pointer" data-category="women">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=500" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button onclick="addToCart()" class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900">Намрын Сонгодог Цув</h3>
+                        <p class="text-xs text-stone-400">Эмэгтэй хувцас</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">450,000 ₮</span>
+                </div>
+            </div>
+
+            <div class="product-item group cursor-pointer" data-category="men">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=500" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button onclick="addToCart()" class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900">Итали Стилийн Хослол Пиджак</h3>
+                        <p class="text-xs text-stone-400">Эрэгтэй хувцас</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">680,000 ₮</span>
+                </div>
+            </div>
+
+            <div class="product-item group cursor-pointer" data-category="men">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1505022610485-0249ba5b3675?q=80&w=500" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button onclick="addToCart()" class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900">Casual Саарал Сөрөг</h3>
+                        <p class="text-xs text-stone-400">Эрэгтэй хувцас</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">165,000 ₮</span>
+                </div>
+            </div>
+
+            <div class="product-item group cursor-pointer" data-category="jewelry">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=500" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button onclick="addToCart()" class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900">18K Алтан Монисон Бөгж</h3>
+                        <p class="text-xs text-stone-400">Үнэт эдлэл</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">850,000 ₮</span>
+                </div>
+            </div>
+
+            <div class="product-item group cursor-pointer" data-category="jewelry">
+                <div class="relative bg-stone-100 aspect-[3/4] overflow-hidden mb-3">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=500" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
+                    <button onclick="addToCart()" class="absolute bottom-4 left-4 right-4 bg-white text-stone-900 text-xs font-bold uppercase tracking-widest py-3 opacity-0 group-hover:opacity-100 transition duration-300 shadow-md hover:bg-stone-900 hover:text-white">Сагсанд хийх</button>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                    <div>
+                        <h3 class="font-medium text-stone-900">Байгалийн Сувдан Зүүлт</h3>
+                        <p class="text-xs text-stone-400">Үнэт эдлэл</p>
+                    </div>
+                    <span class="font-semibold text-stone-900">420,000 ₮</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function filterCategory(category) {
+            // Бүх бараануудыг олж авах
+            const items = document.querySelectorAll('.product-item');
+            const title = document.getElementById('section-title');
+            
+            // Гарчиг солих логик
+            if(category === 'all') title.innerText = "Манай Цуглуулга";
+            if(category === 'women') title.innerText = "Эмэгтэй Цуглуулга";
+            if(category === 'men') title.innerText = "Эрэгтэй Цуглуулга";
+            if(category === 'jewelry') title.innerText = "Үнэт Эдлэлийн Цуглуулга";
+
+            // Барааг харуулах/нуух хэсэг
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block'; // Харуулах
+                } else {
+                    item.style.display = 'none';  // Нуух
+                }
+            });
+
+            // Дээд талын цэсний идэвхтэй байгаа өнгийг солих
+            const buttons = ['all', 'women', 'men', 'jewelry'];
+            buttons.forEach(btn => {
+                const element = document.getElementById(`btn-${btn}`);
+                if(btn === category) {
+                    element.className = "text-stone-900 border-b-2 border-stone-900 pb-1 font-bold transition";
+                } else {
+                    element.className = "text-stone-400 hover:text-stone-900 pb-1 transition";
+                }
+            });
+        }
+
+        // Сагсанд нэмэх жижиг бонус функц
+        let count = 0;
+        function addToCart() {
+            count++;
+            document.getElementById('cart-count').innerText = count;
+            alert("Бараа сагсанд амжилттай нэмэгдлээ! 🛒");
+        }
+    </script>
+
+</body>
+</html>
